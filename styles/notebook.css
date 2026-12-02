@@ -1,0 +1,167 @@
+/* ==========================================================
+   安安工安小學堂｜手帳筆記風 共用樣式
+   規範說明見 templates/style-guide.md；改這支檔案 = 改所有圖卡
+   ========================================================== */
+
+/* ---------- 1. 設計變數（調風格只改這裡） ---------- */
+:root{
+  /* 紙張 */
+  --paper:#FDFCF7;      /* 方格紙底色 */
+  --grid:#E4EDF5;       /* 方格線 */
+  --grid-size:22px;
+  --ink:#2B2F36;        /* 墨水：文字與手繪線 */
+  --mute:#6B7280;       /* 次要文字 */
+
+  /* 便利貼（粉彩，只用這 5 色） */
+  --note-yellow:#FFF1A8;
+  --note-blue:#D6E8FF;
+  --note-green:#DAF2D0;
+  --note-violet:#E8DEFB;
+  --note-pink:#FFD9DC;  /* 只給「絕對不能做」 */
+  --red:#E23D4B;        /* 只給禁止符號與禁止標題 */
+
+  /* 螢光筆 */
+  --hl:#FFE45C;
+
+  /* 紙膠帶 */
+  --tape-mint:#9FD3C7; --tape-orange:#F6C66B; --tape-blue:#A7C4F2;
+  --tape-pink:#F7A8B8; --tape-red:#F08C96;
+
+  /* 分類色（標籤底色／文字色） */
+  --cat-general:#FFF1A8;   --cat-general-ink:#7A5F00;
+  --cat-chem:#D6E8FF;      --cat-chem-ink:#1D4E89;
+  --cat-equip:#DAF2D0;     --cat-equip-ink:#2F6B2A;
+  --cat-enter:#E8DEFB;     --cat-enter-ink:#5B3FA0;
+  --cat-emerg:#FFE1C7;     --cat-emerg-ink:#A6470D;
+
+  /* 筆觸 */
+  --line:2.4px;         /* 手繪框線粗細 */
+  --tilt:1.2deg;        /* 便利貼基本傾斜角 */
+  --shadow:2px 6px 10px rgba(0,0,0,.11);
+
+  /* 字型 */
+  --hand:"LXGW WenKai TC","DFKai-SB","標楷體",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+
+/* ---------- 2. 頁面與 A4 紙 ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d8d3c6}
+body{font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;padding:24px 0}
+@media print{html,body{background:none;padding:0}}
+
+.card{width:794px;height:1123px;overflow:hidden;position:relative;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:var(--grid-size) var(--grid-size);
+  padding:38px 44px 22px;display:flex;flex-direction:column}
+.holes{position:absolute;left:14px;top:60px;bottom:60px;display:flex;flex-direction:column;justify-content:space-between}
+.holes i{width:12px;height:12px;border-radius:50%;background:#d8d3c6;box-shadow:inset 1px 1px 2px rgba(0,0,0,.25)}
+
+/* ---------- 3. 筆觸元件 ---------- */
+.hand{font-family:var(--hand)}
+/* 手繪框：只抖外框不抖字。需要頁面內有 <filter id="wobble"> */
+.rough{position:relative}
+.rough::before{content:"";position:absolute;inset:0;border:var(--line) solid var(--ink);border-radius:6px;filter:url(#wobble);pointer-events:none}
+/* 貼紙：白邊＋落影 */
+.sticker{filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(2px 3px 3px rgba(0,0,0,.22))}
+/* 紙膠帶 */
+.tape{position:absolute;width:96px;height:26px;opacity:.85;z-index:3;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 6px,transparent 6px 12px),var(--tc,var(--tape-mint))}
+.tape.mint{--tc:var(--tape-mint)} .tape.orange{--tc:var(--tape-orange)} .tape.blue{--tc:var(--tape-blue)}
+.tape.pink{--tc:var(--tape-pink)} .tape.red{--tc:var(--tape-red)}
+/* 螢光筆 */
+.mark{background:linear-gradient(transparent 55%,var(--hl) 55%);font-weight:700}
+
+/* 分類標籤 */
+.cat{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:4px;background:var(--cb);color:var(--ci)}
+.cat.general{--cb:var(--cat-general);--ci:var(--cat-general-ink)}
+.cat.chem{--cb:var(--cat-chem);--ci:var(--cat-chem-ink)}
+.cat.equip{--cb:var(--cat-equip);--ci:var(--cat-equip-ink)}
+.cat.enter{--cb:var(--cat-enter);--ci:var(--cat-enter-ink)}
+.cat.emerg{--cb:var(--cat-emerg);--ci:var(--cat-emerg-ink)}
+
+/* ---------- 4. 圖卡：標頭 ---------- */
+.head{position:relative;display:flex;justify-content:space-between;align-items:flex-start}
+.head .date{font-family:var(--hand);font-size:17px;color:var(--mute)}
+.head h1{font-family:var(--hand);font-weight:700;font-size:68px;line-height:1.1;margin-top:2px;display:inline-block;position:relative;z-index:0}
+.head h1::after{content:"";position:absolute;left:-6px;right:-10px;bottom:8px;height:24px;background:var(--hl);opacity:.75;z-index:-1;transform:skewX(-12deg) rotate(-1deg);border-radius:4px}
+.head h1.long{font-size:52px}
+.head .when{font-size:13.5px;color:var(--mute);margin-top:6px}
+.head .when .cat{margin-right:6px}
+.head .sticker{height:128px;transform:rotate(8deg);margin-top:-8px;flex:none}
+
+/* ---------- 5. 圖卡：一句話重點 ---------- */
+.key{position:relative;margin-top:18px;display:flex;align-items:center;gap:6px}
+.key .sticker{height:118px;transform:rotate(-6deg);flex:none;z-index:2}
+.key .note{flex:1;background:var(--note-yellow);padding:18px 24px;transform:rotate(calc(var(--tilt) * -1));box-shadow:var(--shadow)}
+.key .note p{font-family:var(--hand);font-weight:700;font-size:30px;line-height:1.25}
+.key .note small{display:block;font-size:13.5px;color:#5b5440;margin-top:6px}
+.key .tape{top:-12px;right:40px;transform:rotate(6deg)}
+
+/* ---------- 6. 圖卡：手繪流程 ---------- */
+.flow{margin-top:24px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.flow .s{display:flex;flex-direction:column;align-items:center;gap:4px;width:110px}
+.flow .c{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff}
+.flow .c::before{border-radius:50%}
+.flow .c svg{width:44px;height:44px}
+.flow b{font-family:var(--hand);font-size:21px}
+.flow .s.go .c{background:#FFE7E9}
+.flow .ar{width:70px;height:30px;margin-bottom:30px;flex:none}
+
+/* ---------- 7. 圖卡：便利貼重點 ---------- */
+.notes{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:24px 22px}
+.n{position:relative;padding:16px 18px 14px;box-shadow:var(--shadow);background:var(--nb)}
+.n.blue{--nb:var(--note-blue)} .n.green{--nb:var(--note-green)} .n.violet{--nb:var(--note-violet)} .n.yellow{--nb:var(--note-yellow)}
+.n.tl{transform:rotate(calc(var(--tilt) * -0.8))} .n.tr{transform:rotate(var(--tilt))}
+.n.wide{grid-column:1 / -1}
+.n h2{font-family:var(--hand);font-weight:700;font-size:24px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.n h2 .num{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+.n h2 .num::before{border-radius:50%}
+.n ul{list-style:none}
+.n li{font-size:15px;line-height:1.55;margin:3px 0;padding-left:16px;position:relative}
+.n li::before{content:"✔";position:absolute;left:0;font-size:11px;top:3px;color:#4B5563}
+.n b{background:linear-gradient(transparent 55%,var(--hl) 55%);font-weight:700}
+.n .tape{top:-12px;left:50%;margin-left:-48px;transform:rotate(-3deg)}
+/* 絕對不能做 */
+.n.no{--nb:var(--note-pink)}
+.n.no h2{color:var(--red)}
+.n.no li::before{content:"✕";color:var(--red);font-weight:900;font-size:13px;top:1px}
+.n.no ul{padding-right:70px}
+.n.no .stop{position:absolute;right:-14px;bottom:-14px;height:104px;transform:rotate(10deg)}
+
+/* ---------- 8. 圖卡：小提醒與頁尾 ---------- */
+.tip{position:relative;margin-top:28px;display:flex;align-items:center;gap:12px}
+.tip .sticker{height:88px;transform:rotate(-7deg);flex:none}
+.tip p{font-size:14.5px;line-height:1.6}
+.tip p strong{font-family:var(--hand);font-size:21px;font-weight:700;display:block;color:#C2410C}
+
+.foot{margin-top:auto;font-size:11px;color:var(--mute);line-height:1.5;border-top:1.5px dashed #B8C4D0;padding-top:8px;display:flex;justify-content:space-between;gap:14px}
+.foot b{font-family:var(--hand);font-size:15px;color:var(--ink);white-space:nowrap}
+
+/* ---------- 9. 封面 ---------- */
+.cover{padding:48px 52px 26px}
+.cover .series{font-family:var(--hand);font-size:20px;color:var(--mute)}
+.cover h1{font-family:var(--hand);font-weight:700;font-size:96px;line-height:1.08;margin-top:6px;position:relative;z-index:0}
+.cover h1 span{position:relative;display:inline-block}
+.cover h1 span::after{content:"";position:absolute;left:-8px;right:-10px;bottom:12px;height:34px;background:var(--hl);opacity:.75;z-index:-1;transform:skewX(-12deg) rotate(-1deg);border-radius:4px}
+.cover .lead{font-family:var(--hand);font-size:24px;margin-top:14px}
+.cover .hero{position:relative;height:330px;margin-top:10px}
+.cover .hero .big{position:absolute;right:30px;top:0;height:330px;transform:rotate(6deg)}
+.cover .hero .label{position:absolute;left:10px;top:70px;width:330px;background:var(--note-yellow);padding:20px 24px;transform:rotate(-2deg);box-shadow:var(--shadow)}
+.cover .hero .label p{font-family:var(--hand);font-size:22px;line-height:1.45}
+.cover .hero .label b{font-size:40px;color:#C2410C}
+.cover .hero .label .tape{top:-12px;left:30px;transform:rotate(-5deg)}
+.cover .hero .s1{position:absolute;left:300px;top:230px;height:96px;transform:rotate(-10deg)}
+.cover .toc{margin-top:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cover .toc .t{position:relative;background:var(--cb);padding:22px 10px 14px;text-align:center;box-shadow:var(--shadow)}
+.cover .toc .t:nth-child(odd){transform:rotate(-1.5deg)} .cover .toc .t:nth-child(even){transform:rotate(1.5deg)}
+.cover .toc .t b{display:block;font-family:var(--hand);font-size:20px;color:var(--ci);line-height:1.25}
+.cover .toc .t span{display:block;font-family:var(--hand);font-size:15px;color:var(--ci);margin-top:6px}
+.cover .toc .t .tape{width:60px;height:20px;top:-9px;left:50%;margin-left:-30px}
+.cover .toc .general{--cb:var(--cat-general);--ci:var(--cat-general-ink)}
+.cover .toc .chem{--cb:var(--cat-chem);--ci:var(--cat-chem-ink)}
+.cover .toc .equip{--cb:var(--cat-equip);--ci:var(--cat-equip-ink)}
+.cover .toc .enter{--cb:var(--cat-enter);--ci:var(--cat-enter-ink)}
+.cover .toc .emerg{--cb:var(--cat-emerg);--ci:var(--cat-emerg-ink)}
+.cover .owner{margin-top:30px;display:flex;gap:26px;font-family:var(--hand);font-size:20px}
+.cover .owner span{flex:1;border-bottom:2px solid var(--ink);padding-bottom:4px}

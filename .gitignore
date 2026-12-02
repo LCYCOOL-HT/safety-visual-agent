@@ -1,0 +1,11 @@
+# Office 暫存檔
+~$*
+
+# 系統檔
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 套件與個人設定
+node_modules/
+.claude/settings.local.json
